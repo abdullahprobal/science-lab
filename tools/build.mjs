@@ -43,7 +43,7 @@ const GA = SITE.ga_id ? `<script async src="https://www.googletagmanager.com/gta
 const AD = `<div class="ad" aria-label="বিজ্ঞাপন">${SITE.adsense_client ? `<ins class="adsbygoogle" style="display:block" data-ad-client="${SITE.adsense_client}" data-ad-format="auto" data-full-width-responsive="true" data-npa-on-unknown-consent="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>` : ""}</div>`;
 const promo = (slot, ssc, i = 0) => {
   const l = promos.filter(p => p.slot === slot && (!p.ssc || ssc)); if (!l.length) return "";
-  const p = l[i % l.length], u = p.url + (p.url.includes("?") ? "&" : "?") + "utm_source=lab&utm_medium=" + slot;
+  const p = l[i % l.length], u = p.url + (p.url.includes("?") ? "&" : "?") + "utm_source=lab&utm_medium=" + slot + "&utm_campaign=ssc27";
   return `<a class="promo" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(p.title)}</b><span>${esc(p.text)}</span><em>${esc(p.label)} →</em></a>`;
 };
 const MENU = up => `<header class="sitetop"><a class="brand" href="${up}index.html">${SITE.name}</a><nav class="menu"><a href="${up}index.html#chapters">অধ্যায়</a><a href="${up}read/index.html">পড়ো</a><a href="${up}map.html">মানচিত্র</a><a href="${up}about.html">পরিচিতি</a></nav></header>`;
