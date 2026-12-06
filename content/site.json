@@ -1,5 +1,5 @@
 {
-  "_note": "Fill adsense_client (ca-pub-...) only after AdSense approves the site; fill ga_id (G-...) to turn on analytics. Empty = off.",
+  "_note": "adsense_client: decided empty for good (docs/SSC-PLAN.md) — the course is the product, ads would send students to competitors. Do not fill it in. Fill ga_id (G-...) to turn on analytics (owner: create a GA4 property).",
   "base": "https://lab.bandb.academy/",
   "name": "বিজ্ঞান ল্যাব",
   "adsense_client": "",

@@ -17,7 +17,7 @@ try {
   $("readlink").href = `read/${id}.html`; $("readlink").hidden = false;
   const promo = (promos.filter(p => p.slot === "quiz" && (!p.ssc || meta.ssc))[0]);
   renderQuiz($("quiz"), meta.questions, { id, onDone: () => {
-    if (promo && !$("quiz").querySelector(".promo")) $("quiz").insertAdjacentHTML("beforeend", `<a class="promo" href="${promo.url}${promo.url.includes("?") ? "&" : "?"}utm_source=lab&utm_medium=quiz" target="_blank" rel="noopener"><b>${promo.title}</b><span>${promo.text}</span><em>${promo.label} →</em></a>`);
+    if (promo && !$("quiz").querySelector(".promo")) $("quiz").insertAdjacentHTML("beforeend", `<a class="promo" href="${promo.url}${promo.url.includes("?") ? "&" : "?"}utm_source=lab&utm_medium=quiz&utm_campaign=ssc27" target="_blank" rel="noopener"><b>${promo.title}</b><span>${promo.text}</span><em>${promo.label} →</em></a>`);
     track(site, "quiz_done", { scene: id }); } });
   track(site, "scene_open", { scene: id });
 } catch (e) {
