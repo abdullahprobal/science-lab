@@ -24,7 +24,7 @@ The site is free. The course is the business. Every page is judged by two questi
 | Ads | AdSense planned on reading pages | **Drop it.** Edtech ads would send our students to competitors; one course sale is worth more than months of ad money |
 | Speed | Every scene and the home page load `three.module.js` unminified (1.3 MB) | **Fix.** Cheap Android phones on mobile data are our main users |
 | Review | `reviewed_by` empty on all scenes; `docs/REVIEW.md` missing | **Blocker**, but B&B already has a physics, a chemistry and a biology teacher on the course |
-| Domain | `lab.bandb.academy` has no DNS record | **Blocker** (owner task, 5 minutes) |
+| Domain | CNAME added 2026-12-06 in the Hostever cPanel zone, resolves and serves the site. GitHub's dedicated HTTPS certificate for the subdomain is still provisioning | **Done** (recheck in a few hours, then turn on Enforce HTTPS in the GitHub Pages settings) |
 
 What we already own and do not use yet:
 - SSC textbook text for Physics (13 chapters), Chemistry (12) and Biology (14) in `P:\Bandb Resources\Science Suggession Book\01-textbook-ocr`.
@@ -52,7 +52,7 @@ What we already own and do not use yet:
 ## Phases
 
 ### Phase 0. Make what exists launchable for SSC (days, mostly config)
-- Owner: add the DNS record (CNAME `lab` → `abdullahprobal.github.io`), then turn on Enforce HTTPS in the GitHub Pages settings.
+- ~~Owner: add the DNS record~~ Done 2026-12-06: CNAME `lab` → `abdullahprobal.github.io` added in Hostever's cPanel Zone Editor for bandb.academy. DNS resolves and the site serves over HTTP already. GitHub has not yet issued its own HTTPS certificate for the subdomain (`https_certificate.state` is still null on the repo's Pages API) — that happens automatically, usually within a few hours of correct DNS. Once it shows as issued, turn on Enforce HTTPS in the GitHub Pages settings (Settings → Pages on the repo). Don't turn it on before then: the certificate currently served is GitHub's generic `*.github.io` one, which doesn't match `lab.bandb.academy` and will show a browser warning if HTTPS is forced early.
 - Owner: create a GA4 property and put its ID in `content/site.json` `ga_id`.
 - Owner: ask the three course teachers to review their subject (checklist in `docs/REVIEW.md`, to write).
 - Build: `content/site.json` gets `adsense_client` left empty for good; remove ad slots from the plan.
