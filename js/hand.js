@@ -11,7 +11,7 @@ export async function startHandCamera(stage, { testPhoto = "" } = {}) {
   const cv = document.createElement("canvas"), g = cv.getContext("2d");
   const note = document.createElement("p"); note.className = "handnote";
   const close = document.createElement("button"); close.type = "button"; close.className = "stagebtn handx"; close.textContent = "ক্যামেরা বন্ধ";
-  box.append(video, cv, note, close); stage.append(box);
+  box.append(video, cv, note, close); stage.prepend(box);   // first child, so the `.handcam ~` rule in style.css hides the stage buttons
   let stream = null, raf = 0, tracker = null, alive = true;
   const stop = () => { alive = false; cancelAnimationFrame(raf); stream && stream.getTracks().forEach(t => t.stop()); try { tracker && tracker.close(); } catch (e) {} box.remove(); };
   close.onclick = stop;
